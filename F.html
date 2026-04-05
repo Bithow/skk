@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillHub - Learn. Build. Grow.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #0052D4 0%, #4364F7 50%, #6FB1FC 100%);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #F9C80E 0%, #FFD93D 100%);
+            color: #000;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(249, 200, 14, 0.3);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .country-flag {
+            width: 30px;
+            height: 20px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-pulse-slow {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .bg-yellow-gradient {
+            background: linear-gradient(90deg, #F9C80E 0%, #FFD93D 100%);
+        }
+        .bg-blue-gradient {
+            background: linear-gradient(90deg, #0052D4 0%, #4364F7 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-[#0052D4] to-[#F9C80E] rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">SH</span>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">Skill<span class="text-[#F9C80E]">Hub</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-[#0052D4] font-medium">Home</a>
+                    <a href="#courses" class="text-gray-700 hover:text-[#0052D4] font-medium">Courses</a>
+                    <a href="#how-it-works" class="text-gray-700 hover:text-[#0052D4] font-medium">How It Works</a>
+                    <a href="#team" class="text-gray-700 hover:text-[#0052D4] font-medium">Our Team</a>
+                    <a href="#about" class="text-gray-700 hover:text-[#0052D4] font-medium">About</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="auth/login.html" class="text-gray-700 hover:text-[#0052D4] font-medium">Login</a>
+                    <a href="auth/register.html" class="btn-primary px-6 py-2.5 rounded-lg font-semibold">
+                        Sign Up Free
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-3">
+                <a href="#home" class="block text-gray-700 hover:text-[#0052D4] font-medium">Home</a>
+                <a href="#courses" class="block text-gray-700 hover:text-[#0052D4] font-medium">Courses</a>
+                <a href="#how-it-works" class="block text-gray-700 hover:text-[#0052D4] font-medium">How It Works</a>
+                <a href="#team" class="block text-gray-700 hover:text-[#0052D4] font-medium">Our Team</a>
+                <a href="#about" class="block text-gray-700 hover:text-[#0052D4] font-medium">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden">
+        <div class="container mx-auto px-4 relative">
+            <!-- Animated elements -->
+            <div class="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full animate-pulse-slow"></div>
+            <div class="absolute bottom-10 right-10 w-32 h-32 bg-white/5 rounded-full animate-pulse-slow"></div>
+            
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                        Learn. <span class="text-[#F9C80E]">Build.</span> Grow.
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-10 max-w-2xl opacity-90">
+                        Practical digital skills for students, creators, and entrepreneurs across Africa.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="auth/register.html" class="btn-primary px-8 py-4 rounded-lg text-lg font-semibold text-center">
+                            Start Learning Free
+                        </a>
+                        <a href="#courses" class="bg-white/20 backdrop-blur-sm text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white/30 transition text-center">
+                            View Courses
+                        </a>
+                    </div>
+                    <div class="mt-10 flex items-center space-x-6">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full border-2 border-white"></div>
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full border-2 border-white"></div>
+                            <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-blue-500 rounded-full border-2 border-white"></div>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Join 5,000+ learners from</p>
+                            <div class="flex items-center space-x-2 mt-1">
+                                <span class="text-sm bg-white/20 px-3 py-1 rounded-full">🇸🇸 South Sudan</span>
+                                <span class="text-sm bg-white/20 px-3 py-1 rounded-full">🇺🇬 Uganda</span>
+                                <span class="text-sm bg-white/20 px-3 py-1 rounded-full">🇪🇹 Ethiopia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 flex justify-center animate-float">
+                    <lottie-player
+                        src="https://assets3.lottiefiles.com/packages/lf20_ikvz7qhc.json"
+                        background="transparent"
+                        speed="1"
+                        style="width: 100%; max-width: 500px;"
+                        loop
+                        autoplay>
+                    </lottie-player>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">The Challenge We're Solving</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-3xl mx-auto">Across Africa, millions of youth face similar barriers to meaningful employment and entrepreneurship</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 p-8 rounded-2xl border border-gray-200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-100 to-red-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-graduation-cap text-2xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Theory-Based Education</h3>
+                    <p class="text-gray-600">Schools focus on theory, not practical skills needed for today's digital economy.</p>
+                </div>
+                
+                <div class="card-hover bg-gray-50 p-8 rounded-2xl border border-gray-200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-100 to-yellow-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-briefcase text-2xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">High Youth Unemployment</h3>
+                    <p class="text-gray-600">Over 60% of African youth are unemployed or underemployed despite education.</p>
+                </div>
+                
+                <div class="card-hover bg-gray-50 p-8 rounded-2xl border border-gray-200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-laptop-code text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Digital Skills Gap</h3>
+                    <p class="text-gray-600">Businesses need digital talent but can't find locally trained professionals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="py-16 bg-gradient-to-b from-blue-50 to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">The <span class="text-[#0052D4]">SkillHub</span> Solution</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We bridge the gap between education and employment through practical, project-based learning</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8">
+                    <div class="w-20 h-20 bg-gradient-to-br from-[#0052D4] to-[#4364F7] rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-book-open text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Learn Practical Skills</h3>
+                    <p class="text-gray-600">Hands-on courses in web development, digital marketing, design, and business tailored for African markets.</p>
+                </div>
+                
+                <div class="text-center p-8">
+                    <div class="w-20 h-20 bg-gradient-to-br from-[#F9C80E] to-[#FFD93D] rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-code text-gray-900 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Build Real Projects</h3>
+                    <p class="text-gray-600">Create portfolio projects that prove your skills to employers or launch your own business.</p>
+                </div>
+                
+                <div class="text-center p-8">
+                    <div class="w-20 h-20 bg-gradient-to-br from-[#0052D4] to-[#6FB1FC] rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-900">Grow Your Career</h3>
+                    <p class="text-gray-600">Access job opportunities, freelance gigs, or start your own business with our support network.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Preview -->
+    <section id="courses" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">Featured Courses</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Learn skills that are in high demand across Africa's growing digital economy</p>
+            
+            <div class="grid md:grid-cols-3 gap-8" id="courses-container">
+                <!-- Courses loaded via JavaScript -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="courses.html" class="btn-primary px-8 py-3 rounded-lg text-lg font-semibold inline-flex items-center">
+                    View All Courses
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">How SkillHub Works</h2>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-[#0052D4] to-[#4364F7] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">1</div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Sign Up & Choose</h3>
+                        <p class="text-gray-600">Create your free account and select your country for localized pricing.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-[#F9C80E] to-[#FFD93D] rounded-full mx-auto mb-6 flex items-center justify-center text-gray-900 text-2xl font-bold">2</div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Pay Locally</h3>
+                        <p class="text-gray-600">Use local payment methods like mobile money or bank transfer in your currency.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-[#0052D4] to-[#4364F7] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">3</div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Learn & Build</h3>
+                        <p class="text-gray-600">Access video lessons, download PDF guides, and build portfolio projects.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-[#F9C80E] to-[#FFD93D] rounded-full mx-auto mb-6 flex items-center justify-center text-gray-900 text-2xl font-bold">4</div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Get Certified</h3>
+                        <p class="text-gray-600">Earn verifiable certificates and access job opportunities in our network.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Team -->
+    <section id="team" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">Meet Our Team</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Passionate Africans building Africa's digital future</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="team-container">
+                <!-- Team loaded via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why SkillHub -->
+    <section class="py-16 bg-gradient-to-r from-[#0052D4] to-[#4364F7] text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Why Choose SkillHub?</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-white/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-hands-helping text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Practical & Project-Based</h3>
+                    <p class="opacity-90">Learn by doing, not just watching. Every course ends with a real project.</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-white/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-coins text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Affordable for Africans</h3>
+                    <p class="opacity-90">Courses priced for students and young professionals in local currencies.</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-white/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-globe-africa text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Africa-Focused Content</h3>
+                    <p class="opacity-90">Examples, case studies, and opportunities relevant to African markets.</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-white/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Mobile-Friendly & Flexible</h3>
+                    <p class="opacity-90">Learn on your phone or computer, at your own pace.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Transform Your Future?</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto opacity-90">Join thousands of Africans building digital skills and creating opportunities.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="auth/register.html" class="btn-primary px-10 py-4 rounded-lg text-lg font-semibold">
+                    Start Learning Free
+                </a>
+                <a href="courses.html" class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-lg text-lg font-semibold hover:bg-white hover:text-gray-900 transition">
+                    Browse Courses
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+                <div class="md:w-1/3">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-[#0052D4] to-[#F9C80E] rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">SH</span>
+                        </div>
+                        <span class="text-xl font-bold">Skill<span class="text-[#F9C80E]">Hub</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Practical digital skills for Africa's future. Empowering students, creators, and entrepreneurs across the continent.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#0052D4] transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#0052D4] transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#0052D4] transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#0052D4] transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold mb-4 text-lg">Platform</h4>
+                        <ul class="space-y-3 text-gray-400">
+                            <li><a href="courses.html" class="hover:text-white transition">Courses</a></li>
+                            <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                            <li><a href="#" class="hover:text-white transition">For Teams</a></li>
+                            <li><a href="#" class="hover:text-white transition">Become Instructor</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-4 text-lg">Company</h4>
+                        <ul class="space-y-3 text-gray-400">
+                            <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                            <li><a href="#team" class="hover:text-white transition">Our Team</a></li>
+                            <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                            <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-4 text-lg">Support</h4>
+                        <ul class="space-y-3 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                            <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                            <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                            <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 SkillHub. Made with ❤️ for Africa's digital future.</p>
+                <div class="flex flex-wrap justify-center gap-4 mt-4">
+                    <span>🇸🇸 South Sudan</span>
+                    <span>🇺🇬 Uganda</span>
+                    <span>🇪🇹 Ethiopia</span>
+                    <span>🇰🇪 Kenya</span>
+                    <span>🇷🇼 Rwanda</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // API Configuration
+        const API_BASE = 'http://localhost:8000/api';
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Load courses on homepage
+        async function loadCourses() {
+            try {
+                const response = await fetch(`${API_BASE}/courses`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const coursesContainer = document.getElementById('courses-container');
+                    const featuredCourses = data.data.slice(0, 3);
+                    
+                    featuredCourses.forEach(course => {
+                        const courseCard = document.createElement('div');
+                        courseCard.className = 'card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200';
+                        
+                        const levelBadge = course.level === 'beginner' ? 
+                            '<span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">Beginner</span>' :
+                            course.level === 'intermediate' ?
+                            '<span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full">Intermediate</span>' :
+                            '<span class="bg-red-100 text-red-800 text-xs font-semibold px-3 py-1 rounded-full">Advanced</span>';
+                        
+                        const price = course.discounted_price ? 
+                            `<div>
+                                <span class="text-2xl font-bold text-gray-900">$${course.discounted_price}</span>
+                                <span class="text-gray-500 line-through ml-2">$${course.price}</span>
+                            </div>` :
+                            `<div class="text-2xl font-bold text-gray-900">$${course.price}</div>`;
+                        
+                        courseCard.innerHTML = `
+                            <div class="h-48 bg-gradient-to-r from-[#0052D4] to-[#6FB1FC]"></div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-4">
+                                    ${levelBadge}
+                                    <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i>${course.duration_hours}h</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3 text-gray-900">${course.title}</h3>
+                                <p class="text-gray-600 mb-6">${course.short_description || 'Learn practical skills for real-world projects'}</p>
+                                <div class="flex justify-between items-center">
+                                    ${price}
+                                    <a href="course-details.html?slug=${course.slug}" class="btn-primary px-6 py-2.5 rounded-lg font-semibold">
+                                        View Course
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                        
+                        coursesContainer.appendChild(courseCard);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading courses:', error);
+                // Fallback hardcoded courses
+                const fallbackCourses = [
+                    {
+                        title: "Full-Stack Web Development",
+                        short_description: "Build modern websites and web applications from scratch",
+                        price: 49.99,
+                        discounted_price: 39.99,
+                        level: "beginner",
+                        duration_hours: 60,
+                        slug: "web-development"
+                    },
+                    {
+                        title: "Digital Marketing Mastery",
+                        short_description: "Learn to market businesses online across Africa",
+                        price: 29.99,
+                        discounted_price: null,
+                        level: "intermediate",
+                        duration_hours: 40,
+                        slug: "digital-marketing"
+                    },
+                    {
+                        title: "Graphic Design for Business",
+                        short_description: "Create professional designs for brands and products",
+                        price: 24.99,
+                        discounted_price: 19.99,
+                        level: "beginner",
+                        duration_hours: 30,
+                        slug: "graphic-design"
+                    }
+                ];
+                
+                const coursesContainer = document.getElementById('courses-container');
+                fallbackCourses.forEach(course => {
+                    const courseCard = document.createElement('div');
+                    courseCard.className = 'card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200';
+                    
+                    const levelBadge = course.level === 'beginner' ? 
+                        '<span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">Beginner</span>' :
+                        '<span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full">Intermediate</span>';
+                    
+                    const price = course.discounted_price ? 
+                        `<div>
+                            <span class="text-2xl font-bold text-gray-900">$${course.discounted_price}</span>
+                            <span class="text-gray-500 line-through ml-2">$${course.price}</span>
+                        </div>` :
+                        `<div class="text-2xl font-bold text-gray-900">$${course.price}</div>`;
+                    
+                    courseCard.innerHTML = `
+                        <div class="h-48 bg-gradient-to-r from-[#0052D4] to-[#6FB1FC]"></div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                ${levelBadge}
+                                <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i>${course.duration_hours}h</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-gray-900">${course.title}</h3>
+                            <p class="text-gray-600 mb-6">${course.short_description}</p>
+                            <div class="flex justify-between items-center">
+                                ${price}
+                                <a href="course-details.html?slug=${course.slug}" class="btn-primary px-6 py-2.5 rounded-lg font-semibold">
+                                    View Course
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    
+                    coursesContainer.appendChild(courseCard);
+                });
+            }
+        }
+        
+        // Load team members
+        async function loadTeam() {
+            try {
+                const response = await fetch(`${API_BASE}/team`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const teamContainer = document.getElementById('team-container');
+                    
+                    data.data.forEach(member => {
+                        const teamCard = document.createElement('div');
+                        teamCard.className = 'card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200';
+                        
+                        teamCard.innerHTML = `
+                            <div class="h-64 bg-gradient-to-b from-gray-100 to-white flex items-center justify-center">
+                                <div class="w-32 h-32 rounded-full bg-gradient-to-br from-[#0052D4] to-[#F9C80E] flex items-center justify-center text-white text-4xl font-bold">
+                                    ${member.name.charAt(0)}
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2 text-gray-900">${member.name}</h3>
+                                <p class="text-[#0052D4] font-medium mb-3">${member.role}</p>
+                                <p class="text-gray-600 mb-4">${member.bio.substring(0, 100)}...</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i>${member.country}</span>
+                                    <div class="flex space-x-2">
+                                        <a href="${member.linkedin_url || '#'}" class="text-gray-500 hover:text-[#0052D4]">
+                                            <i class="fab fa-linkedin"></i>
+                                        </a>
+                                        <a href="${member.twitter_url || '#'}" class="text-gray-500 hover:text-[#0052D4]">
+                                            <i class="fab fa-twitter"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        
+                        teamContainer.appendChild(teamCard);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading team:', error);
+            }
+        }
+        
+        // Check if user is logged in
+        function checkAuth() {
+            const token = localStorage.getItem('skillhub_token');
+            if (token) {
+                // Update navigation
+                const nav = document.querySelector('nav .flex:last-child');
+                if (nav) {
+                    nav.innerHTML = `
+                        <a href="dashboard/index.html" class="text-gray-700 hover:text-[#0052D4] font-medium">
+                            <i class="fas fa-user-circle mr-1"></i> Dashboard
+                        </a>
+                        <button onclick="logout()" class="bg-red-600 text-white px-6 py-2.5 rounded-lg hover:bg-red-700 transition ml-4 font-semibold">
+                            Logout
+                        </button>
+                    `;
+                }
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('skillhub_token');
+            localStorage.removeItem('skillhub_user');
+            window.location.href = 'index.html';
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCourses();
+            loadTeam();
+            checkAuth();
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
